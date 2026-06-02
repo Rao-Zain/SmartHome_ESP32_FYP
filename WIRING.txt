@@ -1,0 +1,155 @@
+========================================
+  ESP32-S3 Smart Home - Wiring Guide
+========================================
+
+Board: ESP32-S3-DevKitM-1
+Power: USB-C (5V)
+
+========================================
+  OLED Display (0.96" 128x64, I2C)
+========================================
+  OLED Pin      ESP32-S3 Pin
+  --------      ------------
+  VCC           3.3V
+  GND           GND
+  SDA           GPIO 8
+  SCL           GPIO 9
+
+========================================
+  DHT11 Temperature & Humidity Sensor
+========================================
+  DHT11 Pin     ESP32-S3 Pin
+  ---------     ------------
+  VCC           3.3V
+  GND           GND
+  DATA          GPIO 10
+
+  Note: Place a 10K pull-up resistor
+        between DATA and VCC.
+
+========================================
+  MQ-7 CO Gas Sensor (Analog Output)
+========================================
+  MQ-7 Pin      ESP32-S3 Pin
+  --------      ------------
+  VCC           5V (from USB rail)
+  GND           GND
+  AOUT          GPIO 4
+
+  Note: MQ-7 needs 5V heater supply.
+        The analog output (AOUT) is
+        safe for 3.3V ADC input.
+        Allow 24-48h burn-in for
+        accurate readings.
+
+========================================
+  Magnetic Door Sensor (Reed Switch)
+========================================
+  Door Sensor   ESP32-S3 Pin
+  -----------   ------------
+  Wire 1        GPIO 5
+  Wire 2        GND
+
+  Note: Uses internal pull-up resistor.
+        Door CLOSED = LOW (magnet near)
+        Door OPEN   = HIGH (magnet away)
+
+========================================
+  4-Channel Relay Module (Active LOW)
+========================================
+  Relay Module  ESP32-S3 Pin
+  ------------  ------------
+  VCC           5V (from USB rail)
+  GND           GND
+  IN1           GPIO 11
+  IN2           GPIO 12
+  IN3           GPIO 13
+  IN4           GPIO 14
+
+  Relay Assignments:
+    Relay 1 (GPIO 11) = Light 1
+    Relay 2 (GPIO 12) = Light 2
+    Relay 3 (GPIO 13) = Fan
+    Relay 4 (GPIO 14) = Appliance
+
+  Note: Active LOW logic.
+        LOW  = Relay ON  (closed)
+        HIGH = Relay OFF (open)
+        Each relay can handle up to
+        10A @ 250VAC (check your module).
+
+========================================
+  Passive Buzzer (Piezo Speaker)
+========================================
+  Buzzer Pin    ESP32-S3 Pin
+  ----------    ------------
+  (+)           GPIO 16
+  (-)           GND
+
+  Sound Patterns:
+    Track 1  = Startup melody (C-E-G-C)
+    Track 2  = Door open (double beep)
+    Track 3  = Door close (single beep)
+    Track 4  = Light 1 ON (rising tone)
+    Track 5  = Light 1 OFF (falling tone)
+    Track 6  = Light 2 ON (higher rising)
+    Track 7  = Light 2 OFF (higher falling)
+    Track 8  = Fan ON (two-tone rising)
+    Track 9  = Fan OFF (two-tone falling)
+    Track 10 = Appliance ON (success chime)
+    Track 11 = Appliance OFF (power down)
+    Track 12 = Gas warning (3 beeps)
+    Track 13 = Gas danger (urgent siren)
+    Track 14 = Temperature high (4 fast beeps)
+    Track 15 = Temperature low (3 low beeps)
+
+  Note: Uses PWM (ledc) for tone generation.
+        Volume is adjustable (0-100%).
+
+========================================
+  Onboard RGB LED (WS2812 on GPIO 48)
+========================================
+  Built into ESP32-S3-DevKitM-1 board
+  No wiring needed - uses GPIO 48
+
+  Status Indication:
+    Flashing RED    = Gas danger (highest priority)
+    Pulsing ORANGE  = Gas warning
+    Steady RED      = Temperature high (>40C)
+    Steady BLUE     = Temperature low (<5C)
+    YELLOW          = Door open
+    GREEN (bright)  = Active relays (intensity = count)
+    Dim GREEN       = Normal (heartbeat)
+
+========================================
+  Power Notes
+========================================
+  - ESP32-S3 powered via USB-C (5V)
+  - 3.3V devices: OLED, DHT11, Buzzer
+  - 5V devices: MQ-7, Relay module
+  - If relay module draws too much
+    current, use a separate 5V supply
+    with common GND to ESP32.
+
+========================================
+  Pin Summary
+========================================
+  GPIO 4  -> MQ-7 Analog Out
+  GPIO 5  -> Door Sensor
+  GPIO 8  -> OLED SDA (I2C)
+  GPIO 9  -> OLED SCL (I2C)
+  GPIO 10 -> DHT11 Data
+  GPIO 11 -> Relay 1 (Light 1)
+  GPIO 12 -> Relay 2 (Light 2)
+  GPIO 13 -> Relay 3 (Fan)
+  GPIO 14 -> Relay 4 (Appliance)
+  GPIO 16 -> Buzzer (+)
+  GPIO 48 -> Onboard RGB LED (WS2812)
+
+========================================
+  WiFi Access
+========================================
+  SSID:     SmartHome-ESP32
+  Password: home1234
+  Web UI:   http://192.168.4.1
+========================================
